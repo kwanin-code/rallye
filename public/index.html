@@ -69,9 +69,21 @@ header .logo{letter-spacing:.012em;padding-left:2px}
 .hero h1 canvas{display:inline-block;vertical-align:baseline;margin:0 0 -.025em .07em;width:.36em;height:.36em}
 @media(max-width:700px){.hero h1{font-size:clamp(49px,14vw,77px);margin:11px 0 13px -2px}.hero:before{background:linear-gradient(0deg,#06281ff7,#062a21ba 36%,#09271f10 71%),linear-gradient(90deg,#092c235a,transparent 80%)}}
 </style>
+<style>
+.hero #stage{position:absolute;inset:0;width:100%;height:100%;margin:0;pointer-events:none;z-index:0}
+.hero :is(small,h1,p,.serve,.motion){z-index:1}
+.hero :is(small,h1,p,.serve){position:relative}
+.clubstrip span:before{display:none}.clubstrip svg{width:25px;height:25px;stroke:#ff9864;fill:none;stroke-width:1.55;stroke-linejoin:round;stroke-linecap:round;flex:none}
+@media(max-width:700px){.clubstrip{grid-template-columns: .92fr 1.25fr;gap:11px 4px}.clubstrip svg{width:19px;height:19px}.clubphoto{height:100%;mask-image:none;object-position:69% 50%}.hero:before{background:linear-gradient(0deg,#05251ff5,#092f24ab 42%,#09281f08 81%)}}
+</style>
 <header><div class=logo>Rallye<i>.</i></div><nav><button onclick="go('book')">Book a court</button><button onclick="historyView()">My bookings</button><button onclick="wallet()">Wallet</button><button onclick="go('benefits')">Benefits</button><button onclick="go('news')">News</button></nav><button class=primary id=login onclick="account()">Sign in ↗</button></header>
-<main><div class=hero id=scene><img class=clubphoto src="club.jpg" fetchpriority=high alt="Silhouette of a tennis player tossing the ball for a serve on a green court with cream lines"><canvas id=toss width=100 height=100 aria-hidden=true style="position:absolute;left:0;top:0;z-index:0;pointer-events:none;width:60px;height:60px;transform-origin:0 0;filter:drop-shadow(1px 2px 3px #10261e77)"></canvas><small>Social Tennis Club</small><h1>Shall we<br>play?<canvas id=stage aria-hidden=true></canvas></h1><p>Come for the tennis.<br>Stay for the company.</p><button class=serve onclick="nextSlot()">Find my next court &nbsp; ↗</button><button id=motion class=motion aria-label="Pause animation" onclick="toggleMotion()">Ⅱ</button></div>
-<div class=clubstrip><span>6 hard courts</span><span>ITF-classified surface</span><span>06:00 – 00:00</span><span>฿500 / hour</span></div>
+<main><div class=hero id=scene><img class=clubphoto src="club.jpg" fetchpriority=high alt="Empty green hard court with ivory lines and a net in late afternoon light"><canvas id=stage aria-hidden=true></canvas><small>Social Tennis Club</small><h1>Shall we<br>play?</h1><p>Come for the tennis.<br>Stay for the company.</p><button class=serve onclick="nextSlot()">Find my next court &nbsp; ↗</button><button id=motion class=motion aria-label="Pause animation" onclick="toggleMotion()">Ⅱ</button></div>
+<div class=clubstrip>
+<span><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="1"/><path d="M2 8h20M2 16h20M12 4v16M6 8v8m12-8v8M6 12h12"/></svg>6 hard courts</span>
+<span><svg viewBox="0 0 24 24"><path d="M12 2 3 5v6q0 7 9 11 9-4 9-11V5Z M8 11l3 3 5-6"/></svg>ITF-classified surface</span>
+<span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 2"/></svg>06:00 – 00:00</span>
+<span><svg viewBox="0 0 24 24"><path d="M3 3h10l9 9-10 10-9-9Z"/><circle cx="8" cy="8" r="1.5"/></svg>฿500 / hour</span></div>
+
 <div class=grid id=book><section class=panel><div class=row><h2>Book a court</h2><span class=tag>Bangkok time</span></div>
 <div class=row><b id=month></b><div class=arrows><button aria-label="Earlier dates" onclick="shiftDay(-1)">‹</button> <button aria-label="Later dates" onclick="shiftDay(1)">›</button></div></div>
 <div class=dates id=dates></div><div id=weather class=weather></div><div class=row><b>Choose a court</b><button class=quick onclick="surprise()">✧ &nbsp; Surprise me</button></div>
@@ -229,7 +241,7 @@ let x=state.mine.find(b=>b.id===id);if(!x)return
 let text='Join me at Rallye Tennis Club! 🎾\n'+date(x.start)+' · '+time(x.start)+'–'+time(x.end)+' Bangkok time\nCourt 0'+x.court+' · '+(x.rate?'Coached session':'Court only')+'\nDemo booking · '+(local?'Rallye':location.origin)
 try{if(navigator.share)await navigator.share({title:'Rallye Tennis',text});else{await navigator.clipboard.writeText(text);$('notice').textContent='Invite copied. Paste it into your group chat.'}}catch(e){if(e.name!=='AbortError')pop('Copy your invite','<textarea readonly style="width:100%" rows=6>'+esc(text)+'</textarea>')}
 }
-const toss=$('toss'),tc=toss.getContext('2d'),photo=document.querySelector('.clubphoto')
+
 const stage=$('stage'),ctx=stage.getContext('2d'),sphere=document.createElement('canvas'),N=100
 sphere.width=sphere.height=N
 const painter=sphere.getContext('2d'),pixels=painter.createImageData(N,N),buf=pixels.data,points=[]
@@ -246,35 +258,33 @@ let seam=Math.abs(y-.77*(x*x-z*z)),light=q[4]*(seam<.048?1.06:seam<.078?.77:1),n
 buf[k]=light*(seam<.048?255:213)+noise;buf[k+1]=light*(seam<.048?251:220)+noise;buf[k+2]=light*(seam<.048?220:94)+noise
 }painter.putImageData(pixels,0,0)
 }
-let paused=matchMedia('(prefers-reduced-motion: reduce)').matches,t=0,last=0,px=0,py=0,tx=0,ty=0
+let paused=matchMedia('(prefers-reduced-motion: reduce)').matches,t=0,last=0,px=.75,py=.44,tx=.75,ty=.44,tracking=false,raf
+const scene=$('scene')
 function frame(now){
-if(!paused)requestAnimationFrame(frame)
-if(!paused&&now-last<40)return
-if(!paused)t+=Math.min(60,now-last)/1000
-last=now;px+=(tx-px)*.09;py+=(ty-py)*.09
-let w=stage.clientWidth,h=stage.clientHeight,s=Math.min(devicePixelRatio,2)
+if(!paused)raf=requestAnimationFrame(frame)
+if(!paused&&now-last<16)return
+const dt=Math.min(.05,(now-last)/1000);last=now
+if(!paused)t+=dt
+let w=stage.clientWidth,h=stage.clientHeight,s=Math.min(devicePixelRatio,2),mobile=w<650
 if(stage.width!==Math.round(w*s)||stage.height!==Math.round(h*s)){stage.width=Math.round(w*s);stage.height=Math.round(h*s)}
 ctx.setTransform(s,0,0,s,0,0);ctx.clearRect(0,0,w,h)
-let r=w*(.37+.018*Math.sin(t)),x=w*.5+px*w*.05,y=h*(.48+.057*Math.sin(t*1.5)+py*.04)
-
-
-ctx.save();ctx.translate(x+r*.38,y+r*.97);ctx.rotate(.33);ctx.scale(1,.29);let shadow=ctx.createRadialGradient(0,0,0,0,0,r*1.32);shadow.addColorStop(0,'#041e16b5');shadow.addColorStop(1,'#071d1600');ctx.fillStyle=shadow;ctx.fillRect(-2*r,-2*r,4*r,4*r);ctx.restore()
-texture(.6+t*1.12+px*.4);ctx.save();ctx.translate(x,y);ctx.rotate(-.58+t*.12);ctx.drawImage(sphere,-r,-r,r*2,r*2);ctx.restore()
-const mobile=matchMedia('(max-width:700px)').matches,iw=photo.clientWidth,ih=photo.clientHeight,scale=Math.max(iw/800,ih/400)
-let flight=1-((t/2.65+.22)%1*2-1)**2
-let bx=(iw-800*scale)*(mobile?.88:.62)+(511-14*flight)*scale,by=(ih-400*scale)*(mobile?0:.30)+(35-22*flight)*scale
-let diameter= Math.max(10,16*scale)
-toss.style.transform='translate3d('+(bx-diameter/2)+'px,'+(by-diameter/2)+'px,0) scale('+(diameter/60)+') rotate(0deg)'
-tc.clearRect(0,0,100,100);tc.drawImage(sphere,0,0)
-stage.style.transform='translateY('+(-.32*flight*w)+'px) rotate('+t*22+'deg)'
-
+let r=Math.min(w*.088,h*.106)*(1+.035*Math.sin(t*2)),ease=1-Math.exp(-dt*12)
+if(!tracking){tx=.74+.126*Math.sin(t*.91);ty=(mobile?.265:.47)+.105*Math.cos(t*1.82)}
+if(!t){px=tx;py=ty}
+px+=(tx-px)*ease;py+=(ty-py)*ease
+let x=Math.max(r+2,Math.min(w-r-2,w*px)),y=Math.max(r+2,Math.min(h-r-2,h*py))
+ctx.save();ctx.translate(x+r*.25,y+r*1.14);ctx.scale(1,.3);let shadow=ctx.createRadialGradient(0,0,0,0,0,r*1.4);shadow.addColorStop(0,'#03170ece');shadow.addColorStop(1,'#071d1600');ctx.fillStyle=shadow;ctx.fillRect(-2*r,-2*r,4*r,4*r);ctx.restore()
+texture(.6+t*1.55+px*4);ctx.save();ctx.translate(x,y);ctx.rotate(-.58+t*.28+py*2);ctx.drawImage(sphere,-r,-r,r*2,r*2);ctx.restore()
 }
-$('scene').onpointermove=e=>{let b=$('scene').getBoundingClientRect();tx=2*(e.clientX-b.left)/b.width-1;ty=2*(e.clientY-b.top)/b.height-1}
-$('scene').onpointerleave=()=>tx=ty=0
+function follow(e){if(paused)return;let b=scene.getBoundingClientRect();tracking=true;tx=(e.clientX-b.left)/b.width;ty=(e.clientY-b.top)/b.height}
+scene.onpointermove=scene.onpointerdown=follow
+scene.onpointerleave=scene.onpointercancel=()=>tracking=false
+scene.onpointerup=e=>{if(e.pointerType!=='mouse')tracking=false}
 function motionLabel(){$('motion').textContent=paused?'▷':'Ⅱ';$('motion').setAttribute('aria-label',paused?'Play animation':'Pause animation')}
-function toggleMotion(){paused=!paused;motionLabel();if(!paused)requestAnimationFrame(frame)}
-new ResizeObserver(()=>{if(paused)frame(performance.now())}).observe(photo)
-motionLabel();requestAnimationFrame(frame)
+function toggleMotion(){paused=!paused;tracking=false;cancelAnimationFrame(raf);motionLabel();if(!paused)raf=requestAnimationFrame(frame)}
+new ResizeObserver(()=>{if(paused)frame(performance.now())}).observe(scene)
+motionLabel();raf=requestAnimationFrame(frame)
+
 
 let forecast=null,weatherError=false,updated=0
 async function fetchWeather(){
