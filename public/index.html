@@ -45,7 +45,7 @@ button:active{transform:translateY(2px)}.dates strong{font-size:22px;font-weight
 body{background:linear-gradient(115deg,#fcf7eb,#f1eadb 68%,#fbf6ea)}
 .logo,.hero h1{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:500;letter-spacing:-.065em}
 .logo{color:var(--clay);font-size:47px;line-height:1;padding-bottom:7px}.logo i{color:var(--clay)}
-.hero{background:#0c3027;min-height:clamp(405px,41vw,535px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:4% 5.5%;border-radius:17px 17px 0 0;box-shadow:none}
+.hero{background:#0c3027;min-height:clamp(405px,46vw,575px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:4% 5.5%;border-radius:17px 17px 0 0;box-shadow:none}
 .clubphoto,.hero:before{position:absolute;inset:0;width:100%;height:100%;z-index:-2;object-fit:cover;object-position:62% 30%}
 .hero:before{content:"";z-index:-1;background:linear-gradient(90deg,#06291fed,#092a20a1 32%,#09291e1c 58%,transparent 80%)}
 .hero h1{color:#ff8957;font-size:clamp(102px,12.8vw,164px);line-height:1.08;display:flex;align-items:baseline;margin:0 0 18px -5px}
@@ -70,7 +70,7 @@ header .logo{letter-spacing:.012em;padding-left:2px}
 @media(max-width:700px){.hero h1{font-size:clamp(49px,14vw,77px);margin:11px 0 13px -2px}.hero:before{background:linear-gradient(0deg,#06281ff7,#062a21ba 36%,#09271f10 71%),linear-gradient(90deg,#092c235a,transparent 80%)}}
 </style>
 <header><div class=logo>Rallye<i>.</i></div><nav><button onclick="go('book')">Book a court</button><button onclick="historyView()">My bookings</button><button onclick="wallet()">Wallet</button><button onclick="go('benefits')">Benefits</button><button onclick="go('news')">News</button></nav><button class=primary id=login onclick="account()">Sign in ↗</button></header>
-<main><div class=hero id=scene><img class=clubphoto src="club.jpg" fetchpriority=high alt="Watercolour of a tennis player hitting a two-handed backhand on a green court with cream lines"><small>Social Tennis Club</small><h1>Shall we<br>play?<canvas id=stage aria-hidden=true></canvas></h1><p>Come for the tennis.<br>Stay for the company.</p><button class=serve onclick="nextSlot()">Find my next court &nbsp; ↗</button><button id=motion class=motion aria-label="Pause animation" onclick="toggleMotion()">Ⅱ</button></div>
+<main><div class=hero id=scene><img class=clubphoto src="club.jpg" fetchpriority=high alt="Watercolour of a tennis player tossing the ball for a serve on a green court with cream lines"><small>Social Tennis Club</small><h1>Shall we<br>play?<canvas id=stage aria-hidden=true></canvas></h1><p>Come for the tennis.<br>Stay for the company.</p><button class=serve onclick="nextSlot()">Find my next court &nbsp; ↗</button><button id=motion class=motion aria-label="Pause animation" onclick="toggleMotion()">Ⅱ</button></div>
 <div class=clubstrip><span>6 hard courts</span><span>ITF-classified surface</span><span>06:00 – 00:00</span><span>฿500 / hour</span></div>
 <div class=grid id=book><section class=panel><div class=row><h2>Book a court</h2><span class=tag>Bangkok time</span></div>
 <div class=row><b id=month></b><div class=arrows><button aria-label="Earlier dates" onclick="shiftDay(-1)">‹</button> <button aria-label="Later dates" onclick="shiftDay(1)">›</button></div></div>
