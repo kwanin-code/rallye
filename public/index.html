@@ -9,11 +9,34 @@ body{background:#f6f4ed;color:#163930;font:15px/1.4 'Helvetica Neue',Arial,sans-
 @media(max-width:900px){header{height:auto}.grid{grid-template-columns:minmax(0,1fr)}.hero{padding:36px 5%}.panel{padding:20px}}
 @media(max-width:600px){.hero{padding:25px 18px}.hero h1{font-size:clamp(44px,12vw,64px);margin:22px 0}.hero p{font-size:12px;width:50%;line-height:1.7}.hero small{font-size:9px}.hero .serve{padding:12px 16px;margin-top:21px;font-size:13px}.panel{padding:16px}.estate{padding:12px 9px}.courts{gap:10px}.courts button{aspect-ratio:1.36;min-height:44px}.quick{font-size:12px;padding:9px}.hint{font-size:11px}.grid{gap:14px}.logo{font-size:37px}.dates strong{font-size:22px}.row{gap:6px}.estimate{padding:10px}.slots:not(.courts) button{padding:14px 0}.hero .motion{bottom:12px;right:12px}}
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--sans:Manrope,"Helvetica Neue",Arial,sans-serif}
+body,button,a,input,select,.logo,h1,h2,h3,.hero h1,.total,.dates strong,.estimate strong,.courts b{font-family:var(--sans);font-variant-numeric:lining-nums tabular-nums}
+body{background:linear-gradient(115deg,#f7f6f0,#edece4 65%,#f7f5ee);font-weight:500}
+.logo{font-weight:800;letter-spacing:-.078em;font-style:normal;font-size:37px}
+.hero h1{font-size:clamp(48px,6.1vw,80px);font-weight:600;letter-spacing:-.073em;line-height:1.03}.hero em{font-style:normal}
+h2,h3{font-weight:650;letter-spacing:-.055em}h2{font-size:31px}h3{font-size:24px}
+.panel,dialog,.news article,.hero{border-radius:20px;box-shadow:inset 0 2px 2px #ffffffb0,0 2px 0 #d8d5c8,0 5px 7px #24352c0c,0 19px 34px -14px #1f332b36,0 35px 54px -30px #102d2529}
+.hero{box-shadow:inset 0 1px 2px #ffffff47,0 4px 0 #0b2b22,0 16px 27px -12px #0b302970}
+.grid{margin:34px 0;gap:28px}.panel{border:1px solid #fff;background:linear-gradient(135deg,#fffefa,#f8f7f1)}aside.panel{background:linear-gradient(135deg,#faf9f4,#e9e6db);border-color:#fffdf5}
+button,select,input,.dates button{border-radius:11px;box-shadow:inset 0 1px 1px #ffffff4d,0 2px 0 #16291e19,0 4px 8px #133e3110}
+nav button,.plain,.motion,button:disabled{box-shadow:none}.primary,.accent{border-radius:28px}
+button:active{transform:translateY(2px)}.dates strong{font-size:22px;font-weight:650;letter-spacing:-.06em}
+.courts b{font-weight:700;letter-spacing:-.05em;box-shadow:0 3px 6px #13261744,inset 0 1px 1px #ffffff52}
+.courts button{border-radius:6px;box-shadow:inset 0 2px 1px #ffffff38,0 3px 0 #324d40,0 6px 8px #1d3a3036}
+.courts button.on{box-shadow:inset 0 2px 1px #ffffff42,0 3px 0 #89452e,0 8px 9px #49221136}
+.estate,.estimate{border-radius:13px;box-shadow:inset 0 2px 5px #433a281a,0 1px 0 #fff}.estimate strong{font-size:21px;font-weight:650;letter-spacing:-.045em}
+.sum .total p{align-items:center;margin:16px 0;letter-spacing:-.02em;font-size:16px;font-weight:600}.sum .total b{font:600 clamp(30px,3vw,40px)/1.12 var(--sans);letter-spacing:-.065em;overflow-wrap:anywhere}.sum b{font-weight:650}
+.weather{margin:10px 0 23px;padding:16px 19px;background:linear-gradient(120deg,#e2ede8,#f2f4ed);box-shadow:inset 0 1px 1px #fff,0 2px 0 #becfc5,0 6px 13px #123f3212;border-radius:15px;font-size:13px}.weather small{letter-spacing:1.35px;font-size:10px}.weather a{padding:0;border:none;background:none;display:inline;margin:0;text-decoration:underline;font-size:11px}.weather .temp{font-weight:650;letter-spacing:-.06em;font-size:26px}.weather .stats{display:flex;align-items:center;flex-wrap:wrap;gap:4px 14px;margin:7px 0}.weather p{margin:5px 0}.weather .warn{color:#8e3519;font-weight:700}.weather .sub{font-size:11px}.weather button{padding:6px 10px;font-size:12px}
+@media(max-width:900px){.grid{gap:23px}.panel{padding:18px}}
+@media(max-width:600px){.hero h1{font-size:clamp(39px,11vw,58px)}.hero p{width:48%;font-size:11px}.hero .serve{font-size:12px}.hero{padding:22px 16px}.logo{font-size:33px}.panel{padding:15px}.grid{margin:22px 0}h2,.panel h2{font-size:clamp(20px,6vw,26px)}.weather{padding:13px}.weather .stats{gap:3px 9px}.weather .temp{font-size:23px}.weather .row{flex-wrap:wrap}.dates strong{font-size:19px}nav button{font-size:11px}.quick{font-size:11px}.dates button{font-size:11px}.courts b{font-size:14px}.slots button{font-size:13px}}
+</style>
 <header><div class=logo>Rallye<i>.</i></div><nav><button onclick="go('book')">Book a court</button><button onclick="historyView()">My bookings</button><button onclick="wallet()">Wallet</button><button onclick="go('benefits')">Benefits</button><button onclick="go('news')">News</button></nav><button class=primary id=login onclick="account()">Sign in ↗</button></header>
 <main><div class=hero id=scene><canvas id=stage aria-hidden=true></canvas><small>Rallye &nbsp; / &nbsp; Tennis Club</small><h1>Time to<br><em>play.</em></h1><p>6 courts &nbsp; · &nbsp; 06:00 – 00:00 &nbsp; · &nbsp; ฿500 / hour</p><button class=serve onclick="nextSlot()">Find my next court &nbsp; ↗</button><button id=motion class=motion aria-label="Pause animation" onclick="toggleMotion()">Ⅱ</button></div>
 <div class=grid id=book><section class=panel><div class=row><h2>Book a court</h2><span class=tag>Bangkok time</span></div>
 <div class=row><b id=month></b><div class=arrows><button aria-label="Earlier dates" onclick="shiftDay(-1)">‹</button> <button aria-label="Later dates" onclick="shiftDay(1)">›</button></div></div>
-<div class=dates id=dates></div><div class=row><b>Choose a court</b><button class=quick onclick="surprise()">✧ &nbsp; Surprise me</button></div>
+<div class=dates id=dates></div><div id=weather class=weather></div><div class=row><b>Choose a court</b><button class=quick onclick="surprise()">✧ &nbsp; Surprise me</button></div>
 <div class=estate><small>Illustrative court plan</small><div class="slots courts" id=courts></div><small>↑ &nbsp; Club entrance</small></div>
 <div class=hint id=where aria-live=polite></div>
 <div class=row style="margin:20px 0 12px"><b>Start time</b><select style="width:auto" aria-label=Duration id=duration onchange="draw()"></select></div><div id=slots class=slots></div><p class=sub>Crossed-out times are unavailable. Book up to 14 days ahead.</p></section>
@@ -105,7 +128,7 @@ return btn(time(t),'start='+t+';draw()',start===t,off)}).join('')
 $('coaching').hidden=!coach;$('solo').className=coach?'':'on';$('lesson').className=coach?'on':''
 let row=(a,b)=>'<p>'+a+'<b>'+b+'</b></p>',total=500*h+rate*h+extra
 $('summary').innerHTML='<div class=line></div>'+row(date(d),'Court 0'+court)+(start?time(start)+' – '+time(start+h*hour):'Choose a start time')+'<div class=line></div>'+row('Court × '+h+' hr',money(500*h))+(coach?row('Coach',money(rate*h))+row('Extra players',money(extra)):'')+'<div class="line"></div><div class=total>'+row('Total',money(total))+'</div>'
-split(total,p);showMap(h)
+split(total,p);showMap(h);renderWeather()
 }
 async function refresh(){state=await api();draw()}
 function pop(t,html){$('title').textContent=t;$('body').innerHTML=html;$('notice').textContent='';$('modal').showModal()}
@@ -194,8 +217,44 @@ let w=stage.clientWidth,h=stage.clientHeight,s=Math.min(devicePixelRatio,2)
 if(stage.width!==Math.round(w*s)||stage.height!==Math.round(h*s)){stage.width=Math.round(w*s);stage.height=Math.round(h*s)}
 ctx.setTransform(s,0,0,s,0,0);ctx.clearRect(0,0,w,h)
 let small=w<560,r=Math.min(h*.318,w*.168)*(1+.065*Math.sin(t*.84)),x=w*(small?.767:.746)+r*(.12*Math.sin(t*.67)+px*.2),y=h*(small?.52:.45)+r*(.1*Math.cos(t*1.2)+py*.24)
-ctx.save();ctx.strokeStyle='#e4d7af49';ctx.lineWidth=1.2
-for(let i=0;i<3;i++){ctx.beginPath();ctx.ellipse(w*1.02+px*6,h*1.19,w*(.48+i*.043),h*(1.04+i*.08),-.44,0,Math.PI*2);ctx.stroke()}ctx.restore()
+function landscape(w,h,small,px,py){
+let g=ctx;g.save();g.scale(w,h)
+let sky=g.createLinearGradient(0,0,0,.78)
+;['#527a78','#94afa0','#f2c999','#f1a474'].forEach((v,i)=>sky.addColorStop(i/3,v))
+g.fillStyle=sky;g.fillRect(0,0,1,1)
+let shape=(color,...p)=>{g.fillStyle=color;g.beginPath();for(let i=0;i<p.length;i+=2)g.lineTo(p[i],p[i+1]);g.closePath();g.fill()}
+let oval=(x,y,a,b,c)=>{g.fillStyle=c;g.beginPath();g.ellipse(x,y,a,b,0,0,Math.PI*2);g.fill()}
+g.save();g.translate(px*.007,py*.008)
+let sun=small?.866:.887
+oval(sun,.21,.097*h/w,.097,'#ffe4b0')
+for(let [x0,y0,rx] of [[.49,.24,.092],[.96,.27,.086],[.66,.12,.048],[.76,.33,.09]]){
+oval(x0,y0,rx,.007,'#ffe4c26e');oval(x0-.02,y0-.017,rx*.44,.005,'#fff1cc55')}
+for(let k=0;k<3;k++){
+g.beginPath();g.moveTo(-.1,1)
+for(let i=-10;i<=110;i++){let q=i/100;g.lineTo(q,.44+k*.095+.075*Math.sin(q*11+k*4)+.031*Math.sin(q*32+k*3)+.009*Math.sin(q*75))}
+g.lineTo(1.1,1);g.fillStyle=['#b48e70','#767e65','#345e50'][k];g.fill()}
+g.restore()
+g.save();g.translate(px*.013,0)
+let cx=small?.87:.84,unit=small?.085:.053
+g.fillStyle='#e3b589';g.fillRect(cx,.505,.35,.215)
+shape('#b36b45',cx-.016,.505,cx+.022,.456,1.04,.456,1.1,.505)
+for(let j=0;j<5;j++){let a=cx+unit*(j+.5);oval(a,.605,unit*.37,.067,'#644a39');g.fillStyle='#644a39';g.fillRect(a-unit*.37,.605,unit*.74,.125);g.fillStyle='#34483b';g.fillRect(a-unit*.24,.602,unit*.61,.125);oval(a+unit*.065,.605,unit*.305,.06,'#34483b')}
+for(let [u,v] of [[.39,.46],[.43,.33],[.48,.39],[.506,.26],[.535,.36],[.563,.48],[.59,.41],[.809,.37],[.831,.29],[.977,.22],[1,.33]]){
+let a=.020*h/w+.005,b=.718;g.beginPath();g.moveTo(u,b);g.bezierCurveTo(u-a*2,b,u-a,v,u,v);g.bezierCurveTo(u+a,v,u+a*1.65,b,u,b);g.fillStyle='#103d31';g.fill();oval(u-a*.36,(v+b)*.5,a*.27,(b-v)*.38,'#42664b')}
+g.restore()
+g.fillStyle='#164535';g.fillRect(0,.693,1,.045)
+shape('#b75e3d',0,.738,1,.738,1,1,0,1)
+shape('#d88352',.43,.744,.935,.744,1,.959,0,.959)
+shape('#ffdeb5',.38,.752,.94,.752,.94,.758,.38,.758)
+shape('#ffe2bf',.923,.752,.926,.752,.995,1,.988,1)
+shape('#ffdeb5',.61,.752,.613,.752,.46,1,.453,1)
+shape('#ffe2bf',.3,.953,1,.953,1,.961,.3,.961)
+shape('#783f314d',.67,1,1,.808,1,1)
+let shade=g.createLinearGradient(0,0,1,0);shade.addColorStop(0,'#082e27');shade.addColorStop(.27,'#0c342df7');shade.addColorStop(small?.54:.47,'#103e34b3');shade.addColorStop(small?.71:.64,'#103e3400');g.fillStyle=shade;g.fillRect(0,0,1,1)
+g.restore()
+}
+landscape(w,h,small,px,py)
+
 ctx.save();ctx.translate(x+r*.22,h*.847);ctx.scale(1,.16);let shadow=ctx.createRadialGradient(0,0,0,0,0,r*1.32);shadow.addColorStop(0,'#041e16b5');shadow.addColorStop(1,'#071d1600');ctx.fillStyle=shadow;ctx.fillRect(-2*r,-2*r,4*r,4*r);ctx.restore()
 texture(.6+t*.4+px*.4);ctx.save();ctx.translate(x,y);ctx.rotate(-.58+t*.12);ctx.drawImage(sphere,-r,-r,r*2,r*2);ctx.restore()
 }
@@ -205,6 +264,34 @@ function motionLabel(){$('motion').textContent=paused?'▷':'Ⅱ';$('motion').se
 function toggleMotion(){paused=!paused;motionLabel();if(!paused)requestAnimationFrame(frame)}
 new ResizeObserver(()=>{if(paused)frame(performance.now())}).observe(stage)
 motionLabel();requestAnimationFrame(frame)
+
+let forecast=null,weatherError=false,updated=0
+async function fetchWeather(){
+weatherError=false;renderWeather()
+try{
+let response=await fetch('https://api.open-meteo.com/v1/forecast?latitude=13.7563&longitude=100.5018&hourly=temperature_2m,apparent_temperature,precipitation_probability,weather_code,wind_gusts_10m&timezone=Asia%2FBangkok&forecast_days=15',{signal:AbortSignal.timeout(12000)})
+if(!response.ok)throw Error()
+let data=await response.json()
+if(!data.hourly?.time?.length)throw Error()
+forecast=data.hourly;updated=Date.now()
+}catch{weatherError=true;forecast=null}renderWeather()
+}
+function renderWeather(){
+let head='<div class=row><small>Bangkok · Court forecast</small><a href="https://www.tmd.go.th/en/" target=_blank rel=noopener>Thai weather alerts ↗</a></div>'
+let box=$('weather'),end=start?start+Number($('duration').value)*hour:d+day,from=start||Math.max(d+6*hour,Math.floor(Date.now()/hour)*hour)
+box.innerHTML=head+'<p class=sub>'+(weatherError?'Forecast unavailable. <button onclick="fetchWeather()">Retry</button>':'Checking forecast…')+'</p>'
+if(!forecast)return
+let ids=[];for(let n=from;n<end;n+=hour){let i=forecast.time.indexOf(new Date(n+7*hour).toISOString().slice(0,16));if(i>=0)ids.push(i)}
+let vals=k=>ids.map(i=>forecast[k]?.[i]).filter(Number.isFinite),max=k=>Math.max(...vals(k)),temps=vals('temperature_2m'),rain=max('precipitation_probability'),gust=max('wind_gusts_10m'),feel=max('apparent_temperature'),codes=vals('weather_code')
+if(!temps.length){box.innerHTML=head+'<p>Forecast unavailable for this time. Check closer to play.</p>';return}
+let lo=Math.round(Math.min(...temps)),hi=Math.round(Math.max(...temps)),thunder=codes.some(x=>x>=95),heavy=codes.some(x=>[65,67,82,99].includes(x)),wet=codes.some(x=>x>=51)||rain>=50
+let risks=[thunder?'Thunderstorms':heavy?'Heavy rain':'',gust>=50?'Strong gusts':'',feel>=40?'High heat':''].filter(Boolean)
+let tip=feel>=32?'Light, breathable kit and a spare shirt.':lo<22?'Pack a light warm-up layer.':'A breathable top and shorts should work.'
+if(wet)tip+=' Bring a dry change and a bag for wet gear.'
+let period=start?time(start)+'–'+time(end):time(from)+'–00:00'
+box.innerHTML=head+'<p>'+date(d)+' · '+period+'</p><div class=stats><span class=temp>'+lo+(hi===lo?'':'–'+hi)+'°C</span><span>'+(isFinite(rain)?'Rain '+Math.round(rain)+'%':'Rain unavailable')+'</span>'+(isFinite(gust)?'<span>Gusts '+Math.round(gust)+' km/h</span>':'')+'</div>'+(risks.length?'<p class=warn>'+risks.join(' · ')+' possible. Check official alerts before play.</p>':'')+'<p>'+tip+'</p><div class=sub>'+(d>=today()+5*day?'Long-range estimate. ':'')+'Peak hourly values · <a target=_blank rel=noopener href="https://open-meteo.com/">Open-Meteo</a> · Checked '+time(updated)+'</div>'
+}
+fetchWeather();setInterval(fetchWeather,1800000)
 
 refresh().catch(error)
 </script></html>
