@@ -80,6 +80,14 @@ header .logo{letter-spacing:.012em;padding-left:2px}
 .hero .clubphoto{object-position:72% 50%}.hero:before{background:linear-gradient(90deg,#0a2e26ec,#0b3329ae 32%,transparent 64%)}
 @media(max-width:700px){.hero .clubphoto{height:60%;object-position:78% 50%;mask-image:linear-gradient(black 72%,transparent)}.hero:before{background:linear-gradient(0deg,#05251f 5%,#092f2466 51%,transparent 65%)}}
 </style>
+<style>.hero .clubphoto{filter:url(#courtBlue)}</style>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute;pointer-events:none"><defs>
+<filter id="courtBlue" color-interpolation-filters="sRGB" x="0%" y="0%" width="100%" height="100%">
+<feColorMatrix in="SourceGraphic" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -3 0 3 0 -0.09" result="blueMask"/>
+<feColorMatrix in="SourceGraphic" values=".81 0 0 0 0  0 .865 0 0 0  0 0 .82 0 0  0 0 0 1 0" result="deep"/>
+<feComposite in="deep" in2="blueMask" operator="in" result="blue"/>
+<feComposite in="blue" in2="SourceGraphic" operator="over"/>
+</filter></defs></svg>
 <header><div class=logo>Rallye<i>.</i></div><nav><button onclick="go('book')">Book a court</button><button onclick="historyView()">My bookings</button><button onclick="wallet()">Wallet</button><button onclick="go('benefits')">Benefits</button><button onclick="go('news')">News</button></nav><button class=primary id=login onclick="account()">Sign in ↗</button></header>
 <main><div class=hero id=scene><img class=clubphoto src="club.jpg" fetchpriority=high alt="White court lines meeting on a blue and sage green surface"><canvas id=stage aria-hidden=true></canvas><small>Social Tennis Club</small><h1>Shall we<br>play?</h1><p>Come for the tennis.<br>Stay for the company.</p><button class=serve onclick="nextSlot()">Find my next court &nbsp; ↗</button><button id=motion class=motion aria-label="Pause animation" onclick="toggleMotion()">Ⅱ</button></div>
 <div class=clubstrip>
