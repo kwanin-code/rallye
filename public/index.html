@@ -32,8 +32,16 @@ button:active{transform:translateY(2px)}.dates strong{font-size:22px;font-weight
 @media(max-width:900px){.grid{gap:23px}.panel{padding:18px}}
 @media(max-width:600px){.hero h1{font-size:clamp(39px,11vw,58px)}.hero p{width:48%;font-size:11px}.hero .serve{font-size:12px}.hero{padding:22px 16px}.logo{font-size:33px}.panel{padding:15px}.grid{margin:22px 0}h2,.panel h2{font-size:clamp(20px,6vw,26px)}.weather{padding:13px}.weather .stats{gap:3px 9px}.weather .temp{font-size:23px}.weather .row{flex-wrap:wrap}.dates strong{font-size:19px}nav button{font-size:11px}.quick{font-size:11px}.dates button{font-size:11px}.courts b{font-size:14px}.slots button{font-size:13px}}
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,72,500&amp;display=swap">
+<style>
+.hero h1,.hero h1 em{font-family:Fraunces,Georgia,serif;font-weight:500;font-style:italic;letter-spacing:-.052em}
+.hero h1{font-size:clamp(60px,7vw,92px);line-height:.98;margin:21px 0 24px}
+.hero small{display:inline-flex;align-items:center;gap:10px;color:#fcf5da;letter-spacing:.17em;font-size:10px;font-weight:700}
+.hero small:before{content:"";width:23px;border-top:1px solid #e6cf9e}
+@media(max-width:600px){.hero h1{font-size:clamp(43px,13vw,66px)}.hero small{font-size:9px;letter-spacing:.12em;gap:6px;text-shadow:0 1px 4px #102c27}.hero small:before{width:13px}.hero p{width:51%}}
+</style>
 <header><div class=logo>Rallye<i>.</i></div><nav><button onclick="go('book')">Book a court</button><button onclick="historyView()">My bookings</button><button onclick="wallet()">Wallet</button><button onclick="go('benefits')">Benefits</button><button onclick="go('news')">News</button></nav><button class=primary id=login onclick="account()">Sign in ↗</button></header>
-<main><div class=hero id=scene><canvas id=stage aria-hidden=true></canvas><small>Rallye &nbsp; / &nbsp; Tennis Club</small><h1>Time to<br><em>play.</em></h1><p>6 courts &nbsp; · &nbsp; 06:00 – 00:00 &nbsp; · &nbsp; ฿500 / hour</p><button class=serve onclick="nextSlot()">Find my next court &nbsp; ↗</button><button id=motion class=motion aria-label="Pause animation" onclick="toggleMotion()">Ⅱ</button></div>
+<main><div class=hero id=scene><canvas id=stage aria-hidden=true></canvas><small>ITF-classified surface</small><h1>Time to<br><em>play.</em></h1><p>6 hard courts &nbsp; · &nbsp; 06:00 – 00:00 &nbsp; · &nbsp; ฿500 / hour</p><button class=serve onclick="nextSlot()">Find my next court &nbsp; ↗</button><button id=motion class=motion aria-label="Pause animation" onclick="toggleMotion()">Ⅱ</button></div>
 <div class=grid id=book><section class=panel><div class=row><h2>Book a court</h2><span class=tag>Bangkok time</span></div>
 <div class=row><b id=month></b><div class=arrows><button aria-label="Earlier dates" onclick="shiftDay(-1)">‹</button> <button aria-label="Later dates" onclick="shiftDay(1)">›</button></div></div>
 <div class=dates id=dates></div><div id=weather class=weather></div><div class=row><b>Choose a court</b><button class=quick onclick="surprise()">✧ &nbsp; Surprise me</button></div>
@@ -217,45 +225,34 @@ let w=stage.clientWidth,h=stage.clientHeight,s=Math.min(devicePixelRatio,2)
 if(stage.width!==Math.round(w*s)||stage.height!==Math.round(h*s)){stage.width=Math.round(w*s);stage.height=Math.round(h*s)}
 ctx.setTransform(s,0,0,s,0,0);ctx.clearRect(0,0,w,h)
 let small=w<560,r=Math.min(h*.318,w*.168)*(1+.065*Math.sin(t*.84)),x=w*(small?.767:.746)+r*(.12*Math.sin(t*.67)+px*.2),y=h*(small?.52:.45)+r*(.1*Math.cos(t*1.2)+py*.24)
-function landscape(w,h,small,px,py){
-let g=ctx;g.save();g.scale(w,h)
-let sky=g.createLinearGradient(0,0,0,.78)
-;['#527a78','#94afa0','#f2c999','#f1a474'].forEach((v,i)=>sky.addColorStop(i/3,v))
-g.fillStyle=sky;g.fillRect(0,0,1,1)
-let shape=(color,...p)=>{g.fillStyle=color;g.beginPath();for(let i=0;i<p.length;i+=2)g.lineTo(p[i],p[i+1]);g.closePath();g.fill()}
-let oval=(x,y,a,b,c)=>{g.fillStyle=c;g.beginPath();g.ellipse(x,y,a,b,0,0,Math.PI*2);g.fill()}
-g.save();g.translate(px*.007,py*.008)
-let sun=small?.866:.887
-oval(sun,.21,.097*h/w,.097,'#ffe4b0')
-for(let [x0,y0,rx] of [[.49,.24,.092],[.96,.27,.086],[.66,.12,.048],[.76,.33,.09]]){
-oval(x0,y0,rx,.007,'#ffe4c26e');oval(x0-.02,y0-.017,rx*.44,.005,'#fff1cc55')}
-for(let k=0;k<3;k++){
-g.beginPath();g.moveTo(-.1,1)
-for(let i=-10;i<=110;i++){let q=i/100;g.lineTo(q,.44+k*.095+.075*Math.sin(q*11+k*4)+.031*Math.sin(q*32+k*3)+.009*Math.sin(q*75))}
-g.lineTo(1.1,1);g.fillStyle=['#b48e70','#767e65','#345e50'][k];g.fill()}
-g.restore()
-g.save();g.translate(px*.013,0)
-let cx=small?.87:.84,unit=small?.085:.053
-g.fillStyle='#e3b589';g.fillRect(cx,.505,.35,.215)
-shape('#b36b45',cx-.016,.505,cx+.022,.456,1.04,.456,1.1,.505)
-for(let j=0;j<5;j++){let a=cx+unit*(j+.5);oval(a,.605,unit*.37,.067,'#644a39');g.fillStyle='#644a39';g.fillRect(a-unit*.37,.605,unit*.74,.125);g.fillStyle='#34483b';g.fillRect(a-unit*.24,.602,unit*.61,.125);oval(a+unit*.065,.605,unit*.305,.06,'#34483b')}
-for(let [u,v] of [[.39,.46],[.43,.33],[.48,.39],[.506,.26],[.535,.36],[.563,.48],[.59,.41],[.809,.37],[.831,.29],[.977,.22],[1,.33]]){
-let a=.020*h/w+.005,b=.718;g.beginPath();g.moveTo(u,b);g.bezierCurveTo(u-a*2,b,u-a,v,u,v);g.bezierCurveTo(u+a,v,u+a*1.65,b,u,b);g.fillStyle='#103d31';g.fill();oval(u-a*.36,(v+b)*.5,a*.27,(b-v)*.38,'#42664b')}
-g.restore()
-g.fillStyle='#164535';g.fillRect(0,.693,1,.045)
-shape('#b75e3d',0,.738,1,.738,1,1,0,1)
-shape('#d88352',.43,.744,.935,.744,1,.959,0,.959)
-shape('#ffdeb5',.38,.752,.94,.752,.94,.758,.38,.758)
-shape('#ffe2bf',.923,.752,.926,.752,.995,1,.988,1)
-shape('#ffdeb5',.61,.752,.613,.752,.46,1,.453,1)
-shape('#ffe2bf',.3,.953,1,.953,1,.961,.3,.961)
-shape('#783f314d',.67,1,1,.808,1,1)
-let shade=g.createLinearGradient(0,0,1,0);shade.addColorStop(0,'#082e27');shade.addColorStop(.27,'#0c342df7');shade.addColorStop(small?.54:.47,'#103e34b3');shade.addColorStop(small?.71:.64,'#103e3400');g.fillStyle=shade;g.fillRect(0,0,1,1)
-g.restore()
+function hardCourt(w,h,small,px,py){
+const g=ctx
+if(!stage.grit){
+let grain=document.createElement('canvas');grain.width=grain.height=320
+let gc=grain.getContext('2d'),img=gc.createImageData(320,320)
+for(let j=0;j<img.data.length;j+=4){let lum=Math.random()>.5?255:0;img.data[j]=img.data[j+1]=img.data[j+2]=lum;img.data[j+3]=Math.random()**3*44}
+gc.putImageData(img,0,0);stage.grit=g.createPattern(grain,'repeat')
 }
-landscape(w,h,small,px,py)
+g.save()
+let base=g.createLinearGradient(0,0,w,h);base.addColorStop(0,'#0a292a');base.addColorStop(.48,'#164847');base.addColorStop(1,'#317066');g.fillStyle=base;g.fillRect(0,0,w,h)
+g.translate(.73*w+px*4,h*.48+py*4);g.rotate(.33)
+let u=Math.min(h,w*.61),a=-u*.54,b=u*.63
+let blue=g.createLinearGradient(a,-u,b,u)
+blue.addColorStop(0,'#32658a');blue.addColorStop(.43,'#25547a');blue.addColorStop(1,'#113851')
+g.fillStyle=blue;g.fillRect(a,-w-h,w+h,2*(w+h))
+let line=u*.016;g.fillStyle='#f1f0e2';g.fillRect(a,-h-w,line,2*(h+w));g.fillRect(b,-w-h,line,2*(h+w));g.fillRect(a,u*.37,b-a,line);g.fillRect(b+u*.19,-w-h,line,2*(w+h))
+g.fillRect(u*.045,u*.37,line,h+w)
+g.fillStyle='#031d2f3d';g.rotate(-.89);g.fillRect(-2*w,-u*.91,4*w,u*.26);g.fillRect(-2*w,-u*.61,4*w,u*.045);g.fillRect(-2*w,u*.42,4*w,u*.5)
+g.restore();g.save()
+g.fillStyle=stage.grit;g.fillRect(0,0,w,h)
+let shade=g.createLinearGradient(0,0,w,0)
+shade.addColorStop(0,'#082c27fa');shade.addColorStop(.27,'#0b302be8');shade.addColorStop(small?.48:.39,'#0c3330bb');shade.addColorStop(small?.68:.61,'#0a293100')
+g.fillStyle=shade;g.fillRect(0,0,w,h);g.restore()
+}
+hardCourt(w,h,small,px,py)
 
-ctx.save();ctx.translate(x+r*.22,h*.847);ctx.scale(1,.16);let shadow=ctx.createRadialGradient(0,0,0,0,0,r*1.32);shadow.addColorStop(0,'#041e16b5');shadow.addColorStop(1,'#071d1600');ctx.fillStyle=shadow;ctx.fillRect(-2*r,-2*r,4*r,4*r);ctx.restore()
+
+ctx.save();ctx.translate(x+r*.38,y+r*.97);ctx.rotate(.33);ctx.scale(1,.29);let shadow=ctx.createRadialGradient(0,0,0,0,0,r*1.32);shadow.addColorStop(0,'#041e16b5');shadow.addColorStop(1,'#071d1600');ctx.fillStyle=shadow;ctx.fillRect(-2*r,-2*r,4*r,4*r);ctx.restore()
 texture(.6+t*.4+px*.4);ctx.save();ctx.translate(x,y);ctx.rotate(-.58+t*.12);ctx.drawImage(sphere,-r,-r,r*2,r*2);ctx.restore()
 }
 $('scene').onpointermove=e=>{let b=stage.getBoundingClientRect();tx=2*(e.clientX-b.left)/b.width-1;ty=2*(e.clientY-b.top)/b.height-1}
