@@ -1,0 +1,12 @@
+name = "rallye-tennis"
+main = "worker.js"
+compatibility_date = "2025-04-01"
+[assets]
+directory = "./public"
+binding = "ASSETS"
+[[durable_objects.bindings]]
+name = "CLUB"
+class_name = "Club"
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Club"]

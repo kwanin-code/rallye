@@ -1,0 +1,4 @@
+# Rallye Tennis Club
+Open public/index.html directly for a browser-local test. For shared demo bookings, deploy this folder as a Cloudflare Worker with Wrangler using npx wrangler deploy. For continuous deployment connect the GitHub repository root in Workers Builds and set the deploy command to npx wrangler deploy. No build step required.
+
+Demo only. Do not collect real user data. Use test passwords. QR is decorative and all payment, top-up and refund events are simulated. Guest access depends on the browser session identifier and is lost on sign-in. Each member has one active session. Club news and coach tiers are sample data. Coach availability is not tracked. Before opening to customers integrate a payment provider with verified webhooks and reconciliation, persistent guest receipts, coach inventory, production identity management, rate limits and a scalable ledger. The shared demo stores the entire club in a single Durable Object key for small trials only.
