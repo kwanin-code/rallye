@@ -4,18 +4,22 @@
 @media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.panel{min-width:0}.dates{min-width:0}header{flex-wrap:wrap;height:auto;padding:12px 0;gap:5px}nav{order:3;width:100%;gap:0}nav button{padding:10px 4px;font-size:12px}.hero svg{right:-10%}.panel{padding:18px}.news{grid-template-columns:1fr}}
 @media(max-width:600px){.hero{padding:24px 18px 78px;border-radius:16px}.hero svg{width:78%;right:-23%;top:23%;transform:rotate(15deg)}.hero p{font-size:12px;width:46%}h1{font-size:46px}h2{font-size:29px}.dates button{flex-basis:calc((100% - 32px)/5)}.slots{grid-template-columns:repeat(3,1fr)}.courts{grid-template-columns:repeat(6,1fr)}.grid{margin:16px 0;gap:14px}.hero small{font-size:9px}.tag{white-space:nowrap;font-size:10px;padding:6px}.hero svg{right:-27%}.panel h2{font-size:clamp(21px,7vw,29px)}.primary{padding:12px 17px}}
 </style>
+<style>
+body{background:#f6f4ed;color:#163930;font:15px/1.4 'Helvetica Neue',Arial,sans-serif}header{height:86px}.logo{font-size:43px;color:#10392e}.logo i{color:#b26740}button,select,input,a{border-radius:6px;font-size:14px;font-weight:500}button:hover,button:active,a:hover{box-shadow:0 0 0 2px #c6ad80;filter:brightness(1.19)}.primary,.accent,.on{background:#123e33}.accent{border-radius:6px}.hero{background:radial-gradient(ellipse at 78% 52%,#345446 0,#163d32 43%,#092f27 78%);border-radius:10px;padding:48px 5%;position:relative}.hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}.hero small{color:#ded1ad;letter-spacing:3px;font-size:10px}.hero h1{font:normal clamp(50px,6.5vw,88px)/.99 Georgia;letter-spacing:-.055em;margin:20px 0}.hero em{color:#e7cea2}.hero p{color:#eee9d9;letter-spacing:.3px;font-size:14px}.hero .serve{margin-top:26px;background:#f2ecdc;border:none;border-radius:30px;padding:14px 23px;color:#133f33}.motion{position:absolute;bottom:14px;right:14px;border-radius:50%;color:white;background:#12382c99;border-color:#ffffff55;width:40px;height:40px;padding:0}.grid{grid-template-columns:minmax(0,1fr) 349px;gap:26px}.panel,dialog,.news article{border-radius:10px}.panel{padding:28px;background:#fffefa}aside.panel{background:#eeeae0;border-color:#e6e0d2}h2,h3{letter-spacing:-.04em}.tag{background:#efe9da;color:#6e583c}.dates{margin:10px 0 18px}.dates button{background:transparent;border-color:#e6e2d8}.dates .on{background:#163e32}.dates strong{font-size:24px}.dates button.on strong{color:#f0d6a9}.estate{background:#eae6da;padding:14px;border-radius:8px;margin:12px 0 20px}.estate small{display:block;text-align:center;color:#6d6c58;font-size:9px;letter-spacing:2.4px}.courts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0}.courts button{background:#486758;border:0;position:relative;aspect-ratio:1.75;border-radius:3px;padding:0;color:white;box-shadow:0 3px 5px #34250c25}.courts .on{background:#b5603d;outline:2px solid #9a502d;outline-offset:3px}.courts button:hover{filter:brightness(1.22)}.courtLines{position:absolute;inset:12% 8%;border:1px solid #fffae6ab;background:linear-gradient(90deg,transparent 49.4%,#fffbea 49.4% 50.6%,transparent 50.6%)}.courtLines:before,.courtLines:after{content:"";position:absolute;inset:11% 0;border-block:1px solid #fffbea99}.courtLines:after{inset:11% 23%;border:0;border-inline:1px solid #fffbea99;background:linear-gradient(transparent 49%,#fffbea99 49% 51%,transparent 51%)}.courts b{position:relative;display:inline-grid;place-items:center;border-radius:50%;background:#153d31;width:clamp(26px,4vw,43px);aspect-ratio:1;font:normal clamp(15px,2vw,23px) Georgia}.courts .on b{color:#803c23;background:#fff5df}.courts button.busy{opacity:.55}.courts .busy b:after{content:"";position:absolute;width:110%;height:2px;background:white;transform:rotate(-35deg)}.quick{background:transparent;border:1px solid #b3b7a7;border-radius:25px;padding:9px 14px}.hint{font-size:12px;color:#656b5d}.estimate{background:#ffffff91;padding:12px;border-radius:6px;margin:15px 0}.estimate select{width:auto;padding:6px}.estimate strong{font:23px Georgia}.estimate p{margin:6px 0 0}.news article:last-child{background:#e2e7df}.news article{background:#ece4d4}
+@media(max-width:900px){header{height:auto}.grid{grid-template-columns:minmax(0,1fr)}.hero{padding:36px 5%}.panel{padding:20px}}
+@media(max-width:600px){.hero{padding:25px 18px}.hero h1{font-size:clamp(44px,12vw,64px);margin:22px 0}.hero p{font-size:12px;width:50%;line-height:1.7}.hero small{font-size:9px}.hero .serve{padding:12px 16px;margin-top:21px;font-size:13px}.panel{padding:16px}.estate{padding:12px 9px}.courts{gap:10px}.courts button{aspect-ratio:1.36;min-height:44px}.quick{font-size:12px;padding:9px}.hint{font-size:11px}.grid{gap:14px}.logo{font-size:37px}.dates strong{font-size:22px}.row{gap:6px}.estimate{padding:10px}.slots:not(.courts) button{padding:14px 0}.hero .motion{bottom:12px;right:12px}}
+</style>
 <header><div class=logo>Rallye<i>.</i></div><nav><button onclick="go('book')">Book a court</button><button onclick="historyView()">My bookings</button><button onclick="wallet()">Wallet</button><button onclick="go('benefits')">Benefits</button><button onclick="go('news')">News</button></nav><button class=primary id=login onclick="account()">Sign in ↗</button></header>
-<main><div class=hero><svg viewBox="0 0 650 300" preserveAspectRatio="xMidYMid slice" aria-hidden=true>
-<defs><linearGradient id=c x2="1" y2=".7"><stop stop-color="#ee9357"/><stop offset="1" stop-color="#b83817"/></linearGradient><radialGradient id=b cx=".32" cy=".25" r=".78"><stop stop-color="#fbff9c"/><stop offset=".65" stop-color="#d6e444"/><stop offset="1" stop-color="#8b9c23"/></radialGradient><filter id=n><feTurbulence baseFrequency=".52" numOctaves="3" stitchTiles="stitch"/></filter><clipPath id=t><path d="M0 310L280 -10H660V310Z"/></clipPath><clipPath id=o><circle r="73"/></clipPath></defs>
-<g clip-path="url(#t)"><path fill="url(#c)" d="M0 0H650V300H0Z"/><path stroke="#ffeac8" stroke-width="6" fill="none" d="M65 330L350 -10M178 330L463 -10M50 85L660 268M493 216L655 23"/><path fill="#511909" opacity=".25" d="M210 330L660 244V320ZM350 -5L660 38V-5Z"/><ellipse cx="456" cy="225" rx="105" ry="43" transform="rotate(18 456 225)" fill="#541604" opacity=".55"/><g class=ball><g transform="translate(402 147) rotate(-29)" clip-path="url(#o)"><circle r="73" fill="url(#b)"/><path stroke="#fffee5" stroke-width="6" fill="none" d="M-85 -52Q0 4 85 -52M-85 52Q0 -4 85 52"/></g></g><path filter="url(#n)" opacity=".36" d="M0 0H650V300H0Z"/></g></svg>
-<small>● &nbsp; Rallye Tennis Club</small><h1>See you<br><em>on court.</em></h1><p>6 courts &nbsp; · &nbsp; 06:00 – 00:00 &nbsp; · &nbsp; ฿500 / hour</p></div>
+<main><div class=hero id=scene><canvas id=stage aria-hidden=true></canvas><small>Rallye &nbsp; / &nbsp; Tennis Club</small><h1>Time to<br><em>play.</em></h1><p>6 courts &nbsp; · &nbsp; 06:00 – 00:00 &nbsp; · &nbsp; ฿500 / hour</p><button class=serve onclick="nextSlot()">Find my next court &nbsp; ↗</button><button id=motion class=motion aria-label="Pause animation" onclick="toggleMotion()">Ⅱ</button></div>
 <div class=grid id=book><section class=panel><div class=row><h2>Book a court</h2><span class=tag>Bangkok time</span></div>
 <div class=row><b id=month></b><div class=arrows><button aria-label="Earlier dates" onclick="shiftDay(-1)">‹</button> <button aria-label="Later dates" onclick="shiftDay(1)">›</button></div></div>
-<div class=dates id=dates></div><div class=row><b>Choose a court</b><span class=sub>All courts ฿500/hr</span></div><br><div class="slots courts" id=courts></div>
+<div class=dates id=dates></div><div class=row><b>Choose a court</b><button class=quick onclick="surprise()">✧ &nbsp; Surprise me</button></div>
+<div class=estate><small>Illustrative court plan</small><div class="slots courts" id=courts></div><small>↑ &nbsp; Club entrance</small></div>
+<div class=hint id=where aria-live=polite></div>
 <div class=row style="margin:20px 0 12px"><b>Start time</b><select style="width:auto" aria-label=Duration id=duration onchange="draw()"></select></div><div id=slots class=slots></div><p class=sub>Crossed-out times are unavailable. Book up to 14 days ahead.</p></section>
 <aside class=panel><h3>Your session</h3><div class=choice><button id=solo onclick="mode(false)">Court only</button><button id=lesson onclick="mode(true)">With coach</button></div>
 <div hidden id=coaching><label>Coach level<select id=level onchange="draw()"><option value=1200>Club · ฿1,200/hr</option><option value=1600>Advanced · ฿1,600/hr</option><option value=2000>Elite · ฿2,000/hr</option></select></label><label>Players<input required type=number min=1 step=1 value=1 id=players oninput="draw()"></label><p class=sub>Each additional player costs ฿300/hour.</p></div>
-<div id=summary class=sum></div><button class="accent wide" onclick="checkout()">Continue to payment →</button><button class="plain wide" id=guest onclick="checkout(true)">Book as guest</button><p class=sub>Full refund when you cancel at least 24 hours before play. Later cancellations are non-refundable.</p><div class=sub id=status></div></aside></div>
+<div id=summary class=sum></div><div class=estimate id=estimate></div><button class="accent wide" onclick="checkout()">Continue to payment →</button><button class="plain wide" id=guest onclick="checkout(true)">Book as guest</button><p class=sub>Full refund when you cancel at least 24 hours before play. Later cancellations are non-refundable.</p><div class=sub id=status></div></aside></div>
 <div class=news><article id=benefits><small>Membership</small><h3>More time to play</h3>Save your details, top up your wallet and manage every booking in one place.<p><button class=primary onclick="account(true)">Member access ↗</button></p></article><article id=news><small>Club news &nbsp; / &nbsp; Coming soon</small><h3>Rallye Doubles Cup</h3>Find a partner and start practising. Tournament dates and registration will be announced here.<p class=sub>Preview announcement</p></article></div></main><footer class=sub>Rallye Tennis Club &nbsp; · &nbsp; All prices in Thai baht &nbsp; · &nbsp; Demo payments only</footer>
 <dialog id=modal><div class=row><h3 id=title></h3><button class=plain onclick="$('modal').close()" aria-label=Close>✕</button></div><div id=body></div><p role=alert id=notice></p></dialog>
 <script>
@@ -94,13 +98,14 @@ $('status').textContent=(local?(storage?'This browser only':'Temporary session')
 $('month').textContent=fmt(d,{month:'long',year:'numeric'})
 let btn=(txt,fn,on,off=false)=>'<button class="'+(on?'on':'')+'" onclick="'+fn+'" '+(off?'disabled':'')+'>'+txt+'</button>'
 $('dates').innerHTML=range(15).map(i=>{let t=today()+i*day;return btn((i?fmt(t,{weekday:'short'}):'Today')+'<strong>'+fmt(t,{day:'numeric'})+'</strong>','pick('+t+')',d===t)}).join('')
-$('courts').innerHTML=range(6).map(i=>btn('0'+(i+1),'court='+(i+1)+';draw()',court===i+1)).join('')
+showMap(h)
 $('slots').innerHTML=range(18).map(i=>{let t=d+(6+i)*hour,end=t+h*hour,off=t<=Date.now()||end>d+day||state.busy.some(x=>x.court===court&&t<x.end&&end>x.start)
 if(off&&start===t)start=0
 return btn(time(t),'start='+t+';draw()',start===t,off)}).join('')
 $('coaching').hidden=!coach;$('solo').className=coach?'':'on';$('lesson').className=coach?'on':''
 let row=(a,b)=>'<p>'+a+'<b>'+b+'</b></p>',total=500*h+rate*h+extra
 $('summary').innerHTML='<div class=line></div>'+row(date(d),'Court 0'+court)+(start?time(start)+' – '+time(start+h*hour):'Choose a start time')+'<div class=line></div>'+row('Court × '+h+' hr',money(500*h))+(coach?row('Coach',money(rate*h))+row('Extra players',money(extra)):'')+'<div class="line"></div><div class=total>'+row('Total',money(total))+'</div>'
+split(total,p);showMap(h)
 }
 async function refresh(){state=await api();draw()}
 function pop(t,html){$('title').textContent=t;$('body').innerHTML=html;$('notice').textContent='';$('modal').showModal()}
@@ -138,10 +143,68 @@ try{let r=await api({...order,op:order.op===1?'topup':'book',method:$('method').
 }
 function card(x){
 let utc=n=>new Date(n).toISOString().replace(/[-:]/g,'').split('.')[0]+'Z'
-return details(x)+money(x.total)+' · '+x.method+(x.cancel?' · Cancelled · Refund '+money(x.refund):x.start>Date.now()?'<a target=_blank rel=noopener href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Rallye%20Tennis%20Court%20'+x.court+'&dates='+utc(x.start)+'/'+utc(x.end)+'">+ Add to Google Calendar ↗</a><button class="plain wide" onclick="cancelView(\''+x.id+'\')">Cancel booking</button>':' · Completed')+'<div class=line></div>'
+return details(x)+money(x.total)+' · '+x.method+(x.cancel?' · Cancelled · Refund '+money(x.refund):x.start>Date.now()?'<a target=_blank rel=noopener href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Rallye%20Tennis%20Court%20'+x.court+'&dates='+utc(x.start)+'/'+utc(x.end)+'">+ Add to Google Calendar ↗</a><button class="wide" onclick="invite(\''+x.id+'\')">Share match invite ↗</button><button class="plain wide" onclick="cancelView(\''+x.id+'\')">Cancel booking</button>':' · Completed')+'<div class=line></div>'
 }
 async function historyView(){await refresh();pop('My bookings',(state.user?'':'<p class=sub>Guest bookings on this browser. Save your details before signing in.</p>')+(state.mine.map(card).join('')||'No bookings yet.')+(!state.user?action('Member sign in','account()'):''))}
 function cancelView(id){let x=state.mine.find(x=>x.id===id),refund=x.start-Date.now()>=day?x.total:0;pop('Cancel booking?',details(x)+'<p>'+(refund?'Full demo refund to '+x.method+' · '+money(refund):'Less than 24 hours remain. No refund.')+'</p>'+action('Confirm cancellation',"cancelBooking('"+id+"',"+refund+")"))}
 async function cancelBooking(id,refund){try{await api({op:'cancel',id,refund});await historyView()}catch(e){error(e)}}
+function freeAt(c,t,h){return t>Date.now()&&t+h*hour<=Math.floor((t+7*hour)/day)*day-7*hour+day&&!state.busy.some(x=>x.court===c&&t<x.end&&t+h*hour>x.start)}
+function available(date,h){let opts=[];for(let i=6;i<24;i++)for(let c=1;c<=6;c++){let t=date+i*hour;if(freeAt(c,t,h))opts.push([date,c,t])}return opts}
+function chooseSlot(opt){[d,court,start]=opt;draw();$('dates').querySelector('.on')?.scrollIntoView({block:'nearest',inline:'center'});$('where').textContent+=' · '+date(d)+' at '+time(start);$('courts').scrollIntoView({behavior:'smooth',block:'center'})}
+async function nextSlot(){try{await refresh();for(let i=0;i<=14;i++){let opts=available(today()+i*day,+$('duration').value);if(opts.length)return chooseSlot(opts[0])}pop('No openings','Try a shorter session.')}catch(e){error(e)}}
+async function surprise(){try{await refresh();let opts=available(d,+$('duration').value).filter(o=>o[1]!==court||o[2]!==start);if(!opts.length)return pop('No other openings','Choose another date or a shorter session.');chooseSlot(opts[Math.floor(Math.random()*opts.length)])}catch(e){error(e)}}
+function showMap(h){
+let names=['Back left','Back centre','Back right','Front left','Front centre','Front right']
+$('courts').innerHTML=names.map((n,i)=>{let c=i+1,busy=start&&!freeAt(c,start,h);return '<button aria-label="Court '+c+', '+n+(busy?', unavailable at selected time':'')+'" aria-pressed="'+(court===c)+'" class="'+(court===c?'on ':'')+(busy?'busy':'')+'" onclick="court='+c+';draw()"><span class=courtLines></span><b>0'+c+'</b></button>'}).join('')
+$('where').textContent='Court 0'+court+' · '+names[court-1]+(start?' · Crossed courts unavailable at '+time(start):' · Select a start time below')
+}
+let sharing=2
+function split(total,p){
+$('estimate').innerHTML='<div class=row><span>Split estimate</span>'+(coach?p+' players':'<select aria-label="Split between" onchange="sharing=+this.value;draw()">'+[2,3,4].map(i=>'<option value="'+i+'" '+(i===sharing?'selected':'')+'>'+i+' players</option>').join('')+'</select>')+'</div><p><strong>'+money(Math.round(total/(coach?p:sharing)*100)/100)+'</strong> each</p><div class=hint>One person pays the full booking amount.</div>'
+$('estimate').hidden=coach&&(!Number.isInteger(p)||p<2)
+}
+async function invite(id){
+let x=state.mine.find(b=>b.id===id);if(!x)return
+let text='Join me at Rallye Tennis Club! 🎾\n'+date(x.start)+' · '+time(x.start)+'–'+time(x.end)+' Bangkok time\nCourt 0'+x.court+' · '+(x.rate?'Coached session':'Court only')+'\nDemo booking · '+(local?'Rallye':location.origin)
+try{if(navigator.share)await navigator.share({title:'Rallye Tennis',text});else{await navigator.clipboard.writeText(text);$('notice').textContent='Invite copied. Paste it into your group chat.'}}catch(e){if(e.name!=='AbortError')pop('Copy your invite','<textarea readonly style="width:100%" rows=6>'+esc(text)+'</textarea>')}
+}
+const stage=$('stage'),ctx=stage.getContext('2d'),sphere=document.createElement('canvas'),N=276
+sphere.width=sphere.height=N
+const painter=sphere.getContext('2d'),pixels=painter.createImageData(N,N),buf=pixels.data,points=[]
+for(let j=0;j<N;j++)for(let i=0;i<N;i++){
+let x=(i+.5)*2/N-1,y=(j+.5)*2/N-1,r=x*x+y*y;if(r>1)continue
+let z=Math.sqrt(1-r),l=Math.max(0,.59*z-.49*x-.64*y),f=.37+.66*l+.12*Math.pow(1-z,3),grain=Math.random()*31-15
+points.push([4*(i+j*N),x,y,z,f,grain]);buf[4*(i+j*N)+3]=Math.min(255,z*2800)
+}
+function texture(a){
+let ca=Math.cos(a),sa=Math.sin(a),cb=Math.cos(.54+.22*Math.sin(a*.7)),sb=Math.sin(.54+.22*Math.sin(a*.7))
+for(let i=0;i<points.length;i++){
+let q=points[i],k=q[0],x=ca*q[1]-sa*q[3],v=sa*q[1]+ca*q[3],y=cb*q[2]-sb*v,z=sb*q[2]+cb*v
+let seam=Math.abs(y-.77*(x*x-z*z)),light=q[4]*(seam<.048?1.06:seam<.078?.77:1),noise=q[5]+5*Math.sin(x*244+y*139)
+buf[k]=light*(seam<.048?255:213)+noise;buf[k+1]=light*(seam<.048?251:220)+noise;buf[k+2]=light*(seam<.048?220:94)+noise
+}painter.putImageData(pixels,0,0)
+}
+let paused=matchMedia('(prefers-reduced-motion: reduce)').matches,t=0,last=0,px=0,py=0,tx=0,ty=0
+function frame(now){
+if(!paused)requestAnimationFrame(frame)
+if(!paused&&now-last<40)return
+if(!paused)t+=Math.min(60,now-last)/1000
+last=now;px+=(tx-px)*.09;py+=(ty-py)*.09
+let w=stage.clientWidth,h=stage.clientHeight,s=Math.min(devicePixelRatio,2)
+if(stage.width!==Math.round(w*s)||stage.height!==Math.round(h*s)){stage.width=Math.round(w*s);stage.height=Math.round(h*s)}
+ctx.setTransform(s,0,0,s,0,0);ctx.clearRect(0,0,w,h)
+let small=w<560,r=Math.min(h*.318,w*.168)*(1+.065*Math.sin(t*.84)),x=w*(small?.767:.746)+r*(.12*Math.sin(t*.67)+px*.2),y=h*(small?.52:.45)+r*(.1*Math.cos(t*1.2)+py*.24)
+ctx.save();ctx.strokeStyle='#e4d7af49';ctx.lineWidth=1.2
+for(let i=0;i<3;i++){ctx.beginPath();ctx.ellipse(w*1.02+px*6,h*1.19,w*(.48+i*.043),h*(1.04+i*.08),-.44,0,Math.PI*2);ctx.stroke()}ctx.restore()
+ctx.save();ctx.translate(x+r*.22,h*.847);ctx.scale(1,.16);let shadow=ctx.createRadialGradient(0,0,0,0,0,r*1.32);shadow.addColorStop(0,'#041e16b5');shadow.addColorStop(1,'#071d1600');ctx.fillStyle=shadow;ctx.fillRect(-2*r,-2*r,4*r,4*r);ctx.restore()
+texture(.6+t*.4+px*.4);ctx.save();ctx.translate(x,y);ctx.rotate(-.58+t*.12);ctx.drawImage(sphere,-r,-r,r*2,r*2);ctx.restore()
+}
+$('scene').onpointermove=e=>{let b=stage.getBoundingClientRect();tx=2*(e.clientX-b.left)/b.width-1;ty=2*(e.clientY-b.top)/b.height-1}
+$('scene').onpointerleave=()=>tx=ty=0
+function motionLabel(){$('motion').textContent=paused?'▷':'Ⅱ';$('motion').setAttribute('aria-label',paused?'Play animation':'Pause animation')}
+function toggleMotion(){paused=!paused;motionLabel();if(!paused)requestAnimationFrame(frame)}
+new ResizeObserver(()=>{if(paused)frame(performance.now())}).observe(stage)
+motionLabel();requestAnimationFrame(frame)
+
 refresh().catch(error)
 </script></html>
