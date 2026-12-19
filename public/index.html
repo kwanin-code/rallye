@@ -76,8 +76,12 @@ header .logo{letter-spacing:.012em;padding-left:2px}
 .clubstrip span:before{display:none}.clubstrip svg{width:25px;height:25px;stroke:#ff9864;fill:none;stroke-width:1.55;stroke-linejoin:round;stroke-linecap:round;flex:none}
 @media(max-width:700px){.clubstrip{grid-template-columns: .92fr 1.25fr;gap:11px 4px}.clubstrip svg{width:19px;height:19px}.clubphoto{height:100%;mask-image:none;object-position:69% 50%}.hero:before{background:linear-gradient(0deg,#05251ff5,#092f24ab 42%,#09281f08 81%)}}
 </style>
+<style>
+.hero .clubphoto{object-position:72% 50%}.hero:before{background:linear-gradient(90deg,#0a2e26ec,#0b3329ae 32%,transparent 64%)}
+@media(max-width:700px){.hero .clubphoto{height:60%;object-position:78% 50%;mask-image:linear-gradient(black 72%,transparent)}.hero:before{background:linear-gradient(0deg,#05251f 5%,#092f2466 51%,transparent 65%)}}
+</style>
 <header><div class=logo>Rallye<i>.</i></div><nav><button onclick="go('book')">Book a court</button><button onclick="historyView()">My bookings</button><button onclick="wallet()">Wallet</button><button onclick="go('benefits')">Benefits</button><button onclick="go('news')">News</button></nav><button class=primary id=login onclick="account()">Sign in ↗</button></header>
-<main><div class=hero id=scene><img class=clubphoto src="club.jpg" fetchpriority=high alt="Three-dimensional ivory boundary lines on a deep green tennis court"><canvas id=stage aria-hidden=true></canvas><small>Social Tennis Club</small><h1>Shall we<br>play?</h1><p>Come for the tennis.<br>Stay for the company.</p><button class=serve onclick="nextSlot()">Find my next court &nbsp; ↗</button><button id=motion class=motion aria-label="Pause animation" onclick="toggleMotion()">Ⅱ</button></div>
+<main><div class=hero id=scene><img class=clubphoto src="club.jpg" fetchpriority=high alt="White court lines meeting on a blue and sage green surface"><canvas id=stage aria-hidden=true></canvas><small>Social Tennis Club</small><h1>Shall we<br>play?</h1><p>Come for the tennis.<br>Stay for the company.</p><button class=serve onclick="nextSlot()">Find my next court &nbsp; ↗</button><button id=motion class=motion aria-label="Pause animation" onclick="toggleMotion()">Ⅱ</button></div>
 <div class=clubstrip>
 <span><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="1"/><path d="M2 8h20M2 16h20M12 4v16M6 8v8m12-8v8M6 12h12"/></svg>6 hard courts</span>
 <span><svg viewBox="0 0 24 24"><path d="M12 2 3 5v6q0 7 9 11 9-4 9-11V5Z M8 11l3 3 5-6"/></svg>ITF-classified surface</span>
@@ -247,7 +251,7 @@ sphere.width=sphere.height=N
 const painter=sphere.getContext('2d'),pixels=painter.createImageData(N,N),buf=pixels.data,points=[]
 for(let j=0;j<N;j++)for(let i=0;i<N;i++){
 let x=(i+.5)*2/N-1,y=(j+.5)*2/N-1,r=x*x+y*y;if(r>1)continue
-let z=Math.sqrt(1-r),l=Math.max(0,.59*z-.49*x-.64*y),f=.37+.66*l+.12*Math.pow(1-z,3),grain=Math.random()*31-15
+let z=Math.sqrt(1-r),l=Math.max(0,.59*z+.49*x-.64*y),f=.37+.66*l+.12*Math.pow(1-z,3),grain=Math.random()*31-15
 points.push([4*(i+j*N),x,y,z,f,grain]);buf[4*(i+j*N)+3]=Math.min(255,z*2800)
 }
 function texture(a){
@@ -265,16 +269,16 @@ if(!paused)raf=requestAnimationFrame(frame)
 if(!paused&&now-last<16)return
 const dt=Math.min(.05,(now-last)/1000);last=now
 if(!paused)t+=dt
-let w=stage.clientWidth,h=stage.clientHeight,s=Math.min(devicePixelRatio,2),mobile=w<650
+let w=stage.clientWidth,h=stage.clientHeight,s=Math.min(devicePixelRatio,2),mobile=matchMedia('(max-width:700px)').matches
 if(stage.width!==Math.round(w*s)||stage.height!==Math.round(h*s)){stage.width=Math.round(w*s);stage.height=Math.round(h*s)}
 ctx.setTransform(s,0,0,s,0,0);ctx.clearRect(0,0,w,h)
-let r=Math.min(w*.088,h*.106)*(1+.035*Math.sin(t*2)),ease=1-Math.exp(-dt*12)
-if(!tracking){tx=.74+.126*Math.sin(t*.91);ty=(mobile?.265:.47)+.105*Math.cos(t*1.82)}
+let r=Math.min(w*.078,h*.083),ease=1-Math.exp(-dt*12)
+if(!tracking){let ih=mobile?h*.60:h,ph=Math.max(ih,w/2);tx=(mobile?.78-.06*ph*2/w:.72)+.012*Math.sin(t*1.3);ty=(ih*.5+.206*ph-r*.72+r*.1*Math.cos(t*2.6))/h}
 if(!t){px=tx;py=ty}
 px+=(tx-px)*ease;py+=(ty-py)*ease
 let x=Math.max(r+2,Math.min(w-r-2,w*px)),y=Math.max(r+2,Math.min(h-r-2,h*py))
-ctx.save();ctx.translate(x+r*.25,y+r*1.14);ctx.scale(1,.3);let shadow=ctx.createRadialGradient(0,0,0,0,0,r*1.4);shadow.addColorStop(0,'#03170ece');shadow.addColorStop(1,'#071d1600');ctx.fillStyle=shadow;ctx.fillRect(-2*r,-2*r,4*r,4*r);ctx.restore()
-texture(.6+t*1.55+px*4);ctx.save();ctx.translate(x,y);ctx.rotate(-.58+t*.28+py*2);ctx.drawImage(sphere,-r,-r,r*2,r*2);ctx.restore()
+ctx.save();ctx.translate(x-r*.62,y+r*.7);ctx.rotate(-.5);ctx.fillStyle='#071914ca';ctx.shadowColor='#152c2366';ctx.shadowBlur=r*.12;ctx.beginPath();ctx.ellipse(0,0,r*1.11,r*.72,0,0,Math.PI*2);ctx.fill();ctx.restore()
+texture(.6+t*1.55+px*4);ctx.save();ctx.translate(x,y);ctx.rotate(-.12+.09*Math.sin(t));ctx.drawImage(sphere,-r,-r,r*2,r*2);ctx.restore()
 }
 function follow(e){if(paused)return;let b=scene.getBoundingClientRect();tracking=true;tx=(e.clientX-b.left)/b.width;ty=(e.clientY-b.top)/b.height}
 scene.onpointermove=scene.onpointerdown=follow
